@@ -1,7 +1,29 @@
 {
-  "d1-flight": ["Ready to go! BLR", "Touchdown TRV"],
-  "d1-drive": ["Urbania squad", "Our ride"],
-  "d1-jatayu": ["The giant eagle", "Squad at Jatayu"],
-  "d1-sunset": ["Dusk at Hello Varkala"],
-  "d1-night-market": ["North Cliff at night", "Souvenir studio"]
+  "d1-flight": [
+    "Ready to go! BLR",
+    "Touchdown TRV"
+  ],
+  "d1-drive": [
+    "Urbania squad",
+    "Our ride"
+  ],
+  "d1-jatayu": [
+    "The giant eagle",
+    "Squad at Jatayu"
+  ],
+  "d1-sunset": [
+    "Dusk at Hello Varkala"
+  ],
+  "d1-night-market": [
+    "North Cliff at night",
+    "Souvenir studio"
+  ],
+  "d1-dinner": [
+    "Table for eight",
+    "Veggie pizza"
+  ],
+  "d1-dessert": [
+    "Brownie & ice cream",
+    "Cliff by night"
+  ]
 }
