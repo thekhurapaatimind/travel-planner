@@ -532,6 +532,8 @@ h3 {
 
 .day-header-link { margin-top: -10px; }
 
+.memory-envelope:not(:has(.polaroid:not(.empty))) { display: none; }
+
 .memory-envelope {
     position: relative;
     margin-top: 8px;
