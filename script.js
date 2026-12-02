@@ -42,8 +42,8 @@ function buildEnvelopes() {
                 <div class="envelope-flap"></div>
             </div>
             <div class="polaroids">
-                ${[1, 2, 3, 4].map((n, k) => `
-                <figure class="polaroid empty${n > 2 ? ' extra' : ''}" style="--tilt:${[tilt[0], tilt[1], -tilt[1], -tilt[0]][k]}deg; --delay:${0.35 + k * 0.2}s" data-n="${n}">
+                ${[1, 2, 3, 4, 5, 6].map((n, k) => `
+                <figure class="polaroid empty${n > 2 ? ' extra' : ''}" style="--tilt:${[tilt[0], tilt[1], -tilt[1], -tilt[0], tilt[1], -tilt[0]][k]}deg; --delay:${0.35 + k * 0.2}s" data-n="${n}">
                     <div class="polaroid-photo">
                         <img alt="" loading="lazy">
                         <div class="polaroid-placeholder"><i class="fa-solid fa-camera-retro"></i><span>Photo ${n} coming soon</span></div>
