@@ -9,18 +9,21 @@
   ],
   "d1-jatayu": [
     "The giant eagle",
-    "Squad at Jatayu"
+    "Squad at Jatayu",
+    "Jatayu Earth's Center"
   ],
   "d1-sunset": [
     "Dusk at Hello Varkala"
   ],
   "d1-night-market": [
     "North Cliff at night",
-    "Souvenir studio"
+    "Souvenir studio",
+    "Bags & beachwear",
+    "Dreamcatchers"
   ],
   "d1-dinner": [
     "Table for eight",
-    "Veggie pizza"
+    "Pizza, bake & curries"
   ],
   "d1-dessert": [
     "Brownie & ice cream",
@@ -28,7 +31,8 @@
   ],
   "d2-sunrise": [
     "Salty squad",
-    "Black sand morning"
+    "Black sand morning",
+    "Low tide"
   ],
   "d2-breakfast": [
     "Masala dosa",
@@ -44,10 +48,19 @@
   ],
   "d2-lunch": [
     "Dal, pulao & chapati",
-    "Table by the sea"
+    "Table by the sea",
+    "Waves on the rocks"
   ],
   "d2-ride": [
     "Kappil Lake",
-    "Palms on the coast road"
+    "Palms on the coast road",
+    "Sea wall",
+    "The road to Kappil"
+  ],
+  "d2-sunset": [
+    "Sunset from South Cliff",
+    "Golden hour",
+    "Candlelight after dark",
+    "Soup, pasta & bites"
   ]
 }

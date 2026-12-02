@@ -2,8 +2,9 @@
  * Kerala Escape '26 — timeline cards + memory envelopes
  *
  * Every card with data-memory="<slug>" becomes an envelope. When it opens,
- * two polaroids drop out, loaded from:
- *   assets/memories/<slug>-1.jpg   and   assets/memories/<slug>-2.jpg
+ * up to four polaroids drop out, loaded from:
+ *   assets/memories/<slug>-1.webp ... assets/memories/<slug>-4.webp
+ * Photos 3 and 4 only appear when they exist.
  * (.jpeg / .png / .webp also work). Missing photos show an empty polaroid.
  *
  * Optional captions live in assets/memories/captions.json:
@@ -41,8 +42,8 @@ function buildEnvelopes() {
                 <div class="envelope-flap"></div>
             </div>
             <div class="polaroids">
-                ${[1, 2].map((n, k) => `
-                <figure class="polaroid empty" style="--tilt:${tilt[k]}deg; --delay:${0.35 + k * 0.22}s" data-n="${n}">
+                ${[1, 2, 3, 4].map((n, k) => `
+                <figure class="polaroid empty${n > 2 ? ' extra' : ''}" style="--tilt:${[tilt[0], tilt[1], -tilt[1], -tilt[0]][k]}deg; --delay:${0.35 + k * 0.2}s" data-n="${n}">
                     <div class="polaroid-photo">
                         <img alt="" loading="lazy">
                         <div class="polaroid-placeholder"><i class="fa-solid fa-camera-retro"></i><span>Photo ${n} coming soon</span></div>
