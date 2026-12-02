@@ -680,6 +680,9 @@
             <img id="lightbox-img" alt="">
             <figcaption id="lightbox-cap"></figcaption>
         </figure>
+        <button class="lightbox-nav prev" aria-label="Previous photo" onclick="lightboxStep(-1, event)"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="lightbox-nav next" aria-label="Next photo" onclick="lightboxStep(1, event)"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="lightbox-count" id="lightbox-count"></div>
     </div>
 
     <!-- Footer -->

@@ -106,16 +106,60 @@ function tryLoad(img, base, i, onSuccess) {
     probe.src = `${base}.${EXTENSIONS[i]}`;
 }
 
+let lbCurrent = null;
+
+function lbList() {
+    return Array.from(document.querySelectorAll('.info-card[data-memory] .polaroid:not(.empty)'));
+}
+
 function openLightbox(polaroid) {
-    const box = document.getElementById('lightbox');
+    // Make sure every card's photos are loaded so the gallery spans the whole trip.
+    document.querySelectorAll('.info-card[data-memory]').forEach(loadMemories);
+    showLightbox(polaroid);
+    document.getElementById('lightbox').classList.add('open');
+}
+
+function showLightbox(polaroid) {
+    lbCurrent = polaroid;
     document.getElementById('lightbox-img').src = polaroid.querySelector('img').src;
     document.getElementById('lightbox-cap').textContent = polaroid.querySelector('figcaption').textContent;
-    box.classList.add('open');
+    const card = polaroid.closest('.info-card');
+    const title = card && card.querySelector('h4');
+    const list = lbList();
+    document.getElementById('lightbox-count').textContent =
+        (title ? title.textContent.trim() + ' \u00b7 ' : '') + (list.indexOf(polaroid) + 1) + ' / ' + list.length;
+}
+
+function lightboxStep(dir, e) {
+    if (e) e.stopPropagation();
+    const list = lbList();
+    if (!list.length || !lbCurrent) return;
+    const i = list.indexOf(lbCurrent);
+    showLightbox(list[(i + dir + list.length) % list.length]);
 }
 
 function closeLightbox() {
     document.getElementById('lightbox').classList.remove('open');
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowRight') lightboxStep(1);
+    else if (e.key === 'ArrowLeft') lightboxStep(-1);
+});
+
+(function () {
+    let x0 = null;
+    document.addEventListener('touchstart', e => {
+        if (e.target.closest('#lightbox')) x0 = e.touches[0].clientX;
+    }, { passive: true });
+    document.addEventListener('touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) > 50) lightboxStep(dx < 0 ? 1 : -1);
+    }, { passive: true });
+})();
+
 document.addEventListener('DOMContentLoaded', buildEnvelopes);
