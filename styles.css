@@ -869,3 +869,65 @@ h3 {
 .reel-polaroid video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #111; }
 .reel-polaroid figcaption { margin-top: 10px; color: #2b2b2b; font-family: 'Caveat', 'Segoe Script', cursive; font-size: 1.15rem; line-height: 1.25; }
 @media (min-width: 900px) { .reel-polaroid { width: 380px; } }
+
+/* ============================================================
+   Lost & Found page
+   ============================================================ */
+.lost-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+}
+.lost-card {
+    position: relative;
+    background: var(--card-bg, rgba(20,22,26,0.85));
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.lost-card:hover { transform: translateY(-4px) rotate(-0.4deg); border-color: var(--accent); }
+.lost-photo {
+    background: #f4f4f2;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.lost-photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.lost-photo.icon { background: linear-gradient(135deg, #1f2937, #0f1115); color: var(--accent); font-size: 4.5rem; }
+.lost-stamp {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    transform: rotate(-4deg);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    z-index: 2;
+    border: 2px solid rgba(255,255,255,0.85);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+.lost-stamp.gone { background: #b91c1c; }
+.lost-stamp.missing { background: #b45309; }
+.lost-stamp.repair { background: #1d4ed8; }
+.lost-body { padding: 18px 20px 22px; }
+.lost-owner { color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.lost-owner i { margin-right: 6px; }
+.lost-body h3 { margin: 6px 0 10px; font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #fff; }
+.lost-body p { color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem; }
+.lost-meta { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; font-size: 0.78rem; color: #cbd5e1; }
+.lost-meta span::before { content: '\2022'; color: var(--accent); margin-right: 8px; }
+.lost-note { display: block; margin-top: 12px; font-size: 0.7rem; color: #8b96a3; font-style: italic; }
+@media (max-width: 768px) {
+    .lost-grid { padding: 0 16px 60px; }
+}
