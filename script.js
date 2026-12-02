@@ -119,3 +119,17 @@ function closeLightbox() {
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 document.addEventListener('DOMContentLoaded', buildEnvelopes);
+
+// Hero reel: tap the gift polaroid to watch with sound
+(function () {
+    const p = document.getElementById('hero-polaroid'), m = document.getElementById('reel-modal');
+    if (!p || !m) return;
+    const v = document.getElementById('reel-video');
+    const open = () => { m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); v.currentTime = 0; v.play().catch(() => {}); };
+    const close = () => { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); v.pause(); };
+    p.addEventListener('click', open);
+    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    document.getElementById('reel-close').addEventListener('click', close);
+    m.addEventListener('click', e => { if (e.target === m) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
