@@ -545,52 +545,9 @@ h3 {
     letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--accent);
-    margin-bottom: 54px;
+    margin-bottom: 14px;
     text-shadow: 0 2px 6px rgba(0,0,0,0.9);
 }
-
-.envelope {
-    position: relative;
-    width: 100%;
-    max-width: 460px;
-    height: 56px;
-    margin: 0 auto;
-    perspective: 700px;
-    z-index: 4;
-}
-
-.envelope-back {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, #e3d2ac, #d4bf92);
-    border-radius: 6px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.45), inset 0 -2px 0 rgba(0,0,0,0.08);
-}
-
-.envelope-back::after {
-    /* diagonal fold lines of the envelope front */
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 6px;
-    background:
-        linear-gradient(to top right, transparent calc(50% - 1px), rgba(120,90,40,0.25) 50%, transparent calc(50% + 1px)) left / 50% 100% no-repeat,
-        linear-gradient(to top left, transparent calc(50% - 1px), rgba(120,90,40,0.25) 50%, transparent calc(50% + 1px)) right / 50% 100% no-repeat;
-}
-
-.envelope-flap {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 46px;
-    background: linear-gradient(180deg, #cbb382, #bfa673);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    transform-origin: top center;
-    transform: rotateX(0deg);
-    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
-    z-index: 5;
-}
-
-.info-card.active .envelope-flap { transform: rotateX(180deg); }
 
 .polaroids {
     position: relative;
@@ -601,8 +558,8 @@ h3 {
     gap: 22px;
     row-gap: 30px;
     align-items: flex-start;
-    margin-top: -18px;
-    padding: 0 6px 34px;
+    margin-top: 0;
+    padding: 0 6px 20px;
 }
 
 .polaroid {
@@ -625,7 +582,7 @@ h3 {
 @keyframes polaroidDrop {
     0%   { opacity: 0; transform: translateY(-80px) scale(0.55) rotate(0deg); }
     35%  { opacity: 1; }
-    100% { opacity: 1; transform: translateY(26px) scale(1) rotate(var(--tilt)); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--tilt)); }
 }
 
 .polaroid-photo {
@@ -755,8 +712,7 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .info-card.active .polaroid { animation: none; opacity: 1; transform: translateY(26px) rotate(var(--tilt)); }
-    .envelope-flap { transition: none; }
+    .info-card.active .polaroid { animation: none; opacity: 1; transform: translateY(0) rotate(var(--tilt)); }
 }
 
 /* ============================================================
